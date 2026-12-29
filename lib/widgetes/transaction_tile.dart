@@ -4,10 +4,12 @@ import '../models/transaction.dart';
 
 class TransactionTile extends StatelessWidget {
   final TransactionItem transaction;
+  final VoidCallback? onTap;
 
   const TransactionTile({
     super.key,
     required this.transaction,
+    this.onTap,
   });
 
   String _formatRupee(double amount) {
@@ -22,7 +24,8 @@ class TransactionTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isIncome = transaction.isIncome;
-    final amountColor = isIncome ? const Color(0xFF16A34A) : const Color(0xFFDC2626);
+    final amountColor =
+        isIncome ? const Color(0xFF16A34A) : const Color(0xFFDC2626);
     final sign = isIncome ? '+' : '-';
     final formattedDate = DateFormat('dd MMM yyyy').format(transaction.date);
 
@@ -35,6 +38,8 @@ class TransactionTile extends StatelessWidget {
         side: BorderSide(color: Colors.grey.shade200),
       ),
       child: ListTile(
+        onTap: onTap,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
         leading: Container(
           width: 48,
